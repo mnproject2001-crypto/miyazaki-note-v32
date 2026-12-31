@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>宮崎26市町村の期日前投票｜検証編⑯</title><style>html{--foreground:#102e43;--background:#fffdf6;--muted-foreground:#647d85;--secondary:#e5f1ed;--secondary-foreground:#093d40;--viz-series-1:#144fc5;--viz-series-2:#c84127}
+*{box-sizing:border-box}body{font:16px/1.55 "Yu Gothic UI","Meiryo",sans-serif;font-variant-numeric:tabular-nums;color:var(--foreground);background:var(--background);margin:0;padding:clamp(8px,2.5vw,22px)}main{margin:auto;max-width:790px}h3{font-size:1.23rem;line-height:1.4;margin:0}.viz-controls,.viz-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}.viz-row{font-size:.91rem}.viz-controls label{flex:1;min-width:105px;font-size:.91rem}.text-muted,.text-small{font-size:.87rem;color:#45636a}.form-switch{font-weight:bold;display:flex;gap:6px;align-items:center}input{accent-color:#007366;cursor:pointer}input[type=checkbox]{width:19px;height:19px;flex:0 0 auto}input[type=range]{width:100%;display:block;margin:2px 0 0 0;min-height:25px}button,select{background:white;padding:7px 10px;color:#143044;border-radius:9px;font:inherit;border:1px solid #87a3a1;cursor:pointer;min-height:44px}button{background:#076961;color:white;border:none;font-weight:bold;padding:10px 16px}select{display:block;width:100%;margin-top:3px}table{border-collapse:collapse;width:100%;text-align:left}td,th{border-bottom:1px solid #cedddc;padding:7px 3px}.text-end{text-align:right}#miya-time26{grid-template-columns:minmax(0,1fr)}#miya-time26 output{font-weight:bold;color:#007366}#miya-time26 .miya-focus{background:#ffedaa!important}#miya-plane{max-height:510px}footer{font-size:.88rem;margin-top:10px;color:#38525c}</style><body><main><div id="miya-time26">
+  <h3>宮崎県26市町村の期日前投票</h3>
+  <div class="text-small text-muted">期日前投票者数の名簿登録者に占める割合　2026年 − 2022年</div>
+  <label class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" id="miya-rate">
+    <span class="form-check-label">集計区間ごとの１日平均に切り替え</span>
+  </label>
+  <div class="viz-row">
+    <span style="color:var(--viz-series-1)">▲ 前回より高い</span>
+    <span style="color:var(--viz-series-2)">▼ 前回より低い</span>
+    <span class="text-small" id="miya-unit">高さの単位　ポイント</span>
+  </div>
+  <div class="viz-controls">
+    <button type="button" class="btn btn-primary" id="miya-play">▶ 再生</button>
+    <label class="form-label" for="miya-time">期日前投票の開始から <output id="miya-current" class="tabular-nums"></output>
+      <input class="form-range" type="range" id="miya-time" min="0" max="4" step="1" value="2">
+    </label>
+  </div>
+  <svg id="miya-plane" role="img" aria-label="市町村役場の位置と期日前累計率の前回差" style="width:100%;display:block"></svg>
+  <div class="viz-controls">
+    <label class="form-label">● 地点 A
+      <select class="form-select" id="miya-a"></select>
+    </label>
+    <label class="form-label">◆ 地点 B
+      <select class="form-select" id="miya-b"></select>
+    </label>
+  </div>
+  <div id="miya-values" class="viz-row tabular-nums" aria-live="polite"></div>
+  <table class="table table-sm">
+    <thead><tr><th id="miya-period">累計</th><th class="text-end" id="miya-ca"></th><th class="text-end" id="miya-cb"></th><th class="text-end">県全体</th></tr></thead>
+    <tbody id="miya-rows"></tbody>
+  </table>
+  <div class="text-small text-muted">宮崎県選管　期日前投票の状況・選挙人名簿登録者数　／　国土数値情報　市町村役場（2022年）</div>
+</div>
+<style>
+#miya-time26{display:grid;gap:9px;min-width:0}
+#miya-time26 svg text{font-family:inherit;font-size:12px;fill:var(--foreground);font-variant-numeric:tabular-nums}
+#miya-time26 .miya-focus{font-weight:600;background:var(--secondary);color:var(--secondary-foreground)}
+#miya-time26 table{font-size:clamp(12px,3.4vw,14px)}
+</style>
+<script>
+(()=>{
+const root=document.getElementById("miya-time26"), el=k=>root.querySelector("#miya-"+k)
+const src=[["宮崎市",131.420673,31.907661,332305,325172,3129,3788,7688,8830,21066,25052,48178,58628,64601,76360],["都城市",131.061497,31.719519,133459,131856,1735,2197,3662,4286,12005,14029,19961,24586,26172,31468],["延岡市",131.6650284,32.58214738,99912,93901,2002,2380,4415,5368,13982,14425,17427,21264,20243,25274],["日南市",131.3789883,31.60218464,42790,39657,1434,1457,3244,3417,6070,6264,8249,8950,10073,11042],["小林市",130.972717,31.996689,36748,34177,975,1461,2426,3511,4673,6094,6638,8531,8295,10625],["日向市",131.624422,32.422488,49642,47303,1288,1684,3030,3740,7182,9486,9158,12003,11117,14012],["串間市",131.22845,31.46481,14630,13072,310,411,731,941,1394,1785,2131,2597,3022,3452],["西都市",131.401266,32.108562,24696,23391,646,844,1526,1988,2780,3663,3940,5154,5037,6474],["えびの市",130.810841,32.045347,15457,14176,425,459,1062,1231,2004,2665,2939,3663,3625,4407],["三股町",131.12492,31.730686,20528,20223,601,759,1355,1615,2628,3130,3596,4478,4555,5536],["高原町",131.00787,31.928413,7671,6964,210,334,513,924,949,1657,1429,2302,1870,2757],["国富町",131.323535,31.990646,15961,15160,518,608,1137,1392,2196,2650,3040,3681,3833,4446],["綾町",131.253182,31.999135,5916,5641,224,360,566,848,1019,1427,1518,1968,1936,2377],["高鍋町",131.503341,32.12799,16632,15978,614,690,1281,1502,2308,2756,3139,3876,3827,4766],["新富町",131.487984,32.068937,14134,13426,502,467,1082,1067,2009,2215,2723,3073,3368,3856],["西米良村",131.154452,32.226354,906,819,37,52,112,126,207,228,349,338,462,433],["木城町",131.473354,32.163784,4060,3781,95,121,232,290,448,596,647,903,880,1141],["川南町",131.525933,32.192043,12544,11721,417,423,939,1112,1716,2052,2388,2851,2930,3564],["都農町",131.55969,32.256434,8654,8158,174,219,441,564,966,1242,1496,1821,1929,2350],["門川町",131.648722,32.46979,14573,13904,581,559,1092,1268,2025,2367,2722,3282,3260,4016],["諸塚村",131.330319,32.512184,1334,1172,84,62,181,181,345,349,481,489,606,611],["椎葉村",131.157537,32.466716,2263,2007,143,99,344,312,569,581,829,820,1057,1035],["美郷町",131.423106,32.440256,4381,3864,133,145,376,395,780,720,1139,1044,1455,1381],["高千穂町",131.307871,32.711651,9805,8986,225,87,604,188,1204,284,1930,1117,2743,2693],["日之影町",131.388112,32.653825,3195,2909,70,107,225,260,443,550,706,853,930,1070],["五ヶ瀬町",131.1983807,32.68443943,2931,2613,24,28,90,199,204,426,434,674,597,944]]
+const days=[3,6,10,13,15], rad=Math.PI/180
+const delta=r=>days.map((d,i)=>100*(r[6+2*i]/r[4]-r[5+2*i]/r[3]))
+const whole=delta(src.reduce((a,b)=>a.map((n,i)=>i>=3?n+b[i]:0),Array(15).fill(0)))
+const towns=src.map((r,i)=>({id:i,name:r[0],x:6371*rad*(r[1]-131.24)*Math.cos(32.09*rad),y:6371*rad*(r[2]-32.09),v:delta(r)}))
+function distance(a,b){
+ const p=src[a.id],q=src[b.id],u=p[2]*rad,v=q[2]*rad
+ return 6371*Math.acos(Math.min(1,Math.sin(u)*Math.sin(v)+Math.cos(u)*Math.cos(v)*Math.cos((p[1]-q[1])*rad)))
+}
+const pairs=towns.flatMap((a,i)=>towns.slice(i+1).filter(b=>distance(a,b)<20).map(b=>[a,b]))
+const check=el("rate")
+let prefecture,gamma,unit
+const period=i=>check.checked?((days[i-1]||0)+1)+"～"+days[i]:String(days[i])
+const transform=v=>check.checked?v.map((n,i)=>(n-(v[i-1]||0))/(days[i]-(days[i-1]||0))):v
+const A=el("a"),B=el("b"),s=el("time"),go=el("play"),svg=el("plane")
+for(const t of towns)for(const box of [A,B])box.add(new Option(t.name,t.id))
+let timer=null
+const fmt=v=>(v<0?"−":v>0?"+":"")+Math.abs(v).toFixed(2)
+function restore(state){
+ const x=state?.modelContent||{}
+ check.checked=x.daily===true
+ A.value=String(towns.find(t=>t.name===x.townA)?.id??23)
+ B.value=String(towns.find(t=>t.name===x.townB)?.id??25)
+ s.value=String(days.includes(x.day)?days.indexOf(x.day):2)
+}
+function remember(){}
+function draw(){
+ const W=Math.floor(svg.getBoundingClientRect().width)
+ if(!W)return
+ const c=+s.value,a=towns[+A.value],b=towns[+B.value]
+ const fw=Math.min(3.55,(W-78)/182),fh=Math.min(2.4,fw*1.28),baseZ=Math.max(6.2,Math.min(8.7,W/68)),z=baseZ*(check.checked?3:1)
+ const x0=W/2+5,y0=25+16*baseZ+34*fh,H=Math.ceil(y0+53*fh+28)
+ svg.setAttribute("height",H);svg.setAttribute("viewBox","0 0 "+W+" "+H)
+ const p=(x,y,v=0)=>[x0+fw*(0.93*x+0.50*y),y0+fh*(0.23*x-0.49*y)-v*z]
+ const ink="var(--foreground)",back="var(--background)",soft="var(--muted-foreground)"
+ const pos="var(--viz-series-1)",neg="var(--viz-series-2)"
+ const path=pts=>pts.map(q=>q.join(",")).join(" ")
+ const line=(p,q,color,w,opacity=1,extra="")=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+color+'" stroke-width="'+w+'" opacity="'+opacity+'" '+extra+'/>'
+ const label=(x,y,v,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+v+'</text>'
+ const circle=(q,r,col)=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" fill="'+col+'"/>'
+ const polygon=(pts,col)=>'<polygon points="'+path(pts)+'" fill="'+col+'"/>'
+ let out=polygon([p(-50,-80),p(50,-80),p(50,80),p(-50,80)],"var(--secondary)")
+ for(let x=-50;x<=50;x+=20)out+=line(p(x,-80),p(x,80),soft,0.85,0.45)
+ for(let y=-80;y<=80;y+=20)out+=line(p(-50,y),p(50,y),soft,0.85,0.45)
+ const ll=p(-50,-80),lr=p(50,-80),tr=p(50,80),tl=p(-50,80)
+ out+=line(ll,lr,ink,1.1,0.65)+line(lr,tr,ink,1.1,0.65)
+ out+=label(lr[0]-8,lr[1]+19,"東")+label(tr[0]+4,tr[1]-10,"北")
+ out+=label(tl[0]-7,tl[1]-9,"西")+label(ll[0]+8,ll[1]+21,"南")
+ out+=label(4,16,"格子 20 km","start")+label(W-6,16,period(c)+"日目","end")
+ const xp=ll[0]-3
+ out+=line([xp,ll[1]-16*baseZ],[xp,ll[1]+Math.min(10*baseZ,H-ll[1]-11)],ink,0.9,0.7)
+ for(const tick of (check.checked?[-2,-1,0,1,2,3,4,5]:[-10,-5,0,5,10,15])){
+  const ty=ll[1]-tick*z
+  if(ty>H-7)continue
+  out+=line([xp-3,ty],[xp+3,ty],ink,1)+label(xp-5,ty+4,tick>0?"+"+tick:tick,"end")
+ }
+ const pts=towns.map(t=>({t,base:p(t.x,t.y),tip:p(t.x,t.y,t.v[c]),v:t.v[c]})).sort((l,r)=>l.base[1]-r.base[1])
+ function bar(o,em){
+  const {t,base,tip,v}=o,[x,y]=tip,col=v>=0?pos:neg
+  const w=em?5:W<480?3:4
+  let g='<g data-tip-id="'+t.id+'" data-tooltip="'+t.name+'　'+fmt(v)+' '+unit+'">'
+  g+=circle(base,2.4,soft)+line(base,tip,col,w,em?1:0.79)
+  if(em)g+=t===a?circle(tip,5.8,ink):polygon([[x-7,y],[x,y-7],[x+7,y],[x,y+7]],ink)
+  else g+=polygon([[x-4,y],[x,y+(v>=0?-5:5)],[x+4,y]],col)
+  return g+"</g>"
+ }
+ for(const o of pts)if(o.t!==a&&o.t!==b)out+=bar(o,false)
+ const top=pts.filter(o=>o.t===a||o.t===b)
+ for(const o of top)out+=bar(o,true)
+ const used=[]
+ for(const o of top){
+  const [x,y]=o.tip,txt=(a===b?"A・B ":o.t===a?"A ":"B ")+o.t.name+" "+fmt(o.v),w=txt.length*7.25+o.t.name.length*5+11
+  const candidates=[]
+  for(const offset of [-25,25,-51,51,-78,78,-106,106]){
+   for(const dx of [14,-w-14,-w/2]){
+    const X=Math.max(3,Math.min(W-3-w,x+dx)),Y=y+offset
+    if(Y<30||Y>H-13)continue
+    let cost=Math.abs(offset)+Math.abs(X+w/2-x)/5
+    for(const [u,v,j] of used)if(X<u+j+3&&X+w+3>u&&Math.abs(Y-v)<26)cost+=5000
+    for(const f of pts)if(f.tip[0]>X-5&&f.tip[0]<X+w+5&&Math.abs(Y-f.tip[1])<15)cost+=top.includes(f)?3000:80
+    candidates.push({X,Y,cost})
+   }
+  }
+  const {X,Y}=candidates.sort((l,r)=>l.cost-r.cost)[0]
+  used.push([X,Y,w])
+  out+=line([x,y],[Math.max(X+6,Math.min(X+w-6,x)),Y],ink,1.1)
+  out+='<rect x="'+X+'" y="'+(Y-11)+'" width="'+w+'" height="22" rx="4" fill="'+back+'" fill-opacity=".94"/>'+label(X+w/2,Y+4,txt)
+ }
+ svg.innerHTML=out
+ svg.setAttribute("aria-label",period(c)+"日目の前回差。"+towns.map(t=>t.name+fmt(t.v[c])+unit).join("、"))
+}
+function render(){
+ for(const t of towns)t.v=transform(delta(src[t.id]))
+ prefecture=transform(whole)
+ gamma=days.map((d,i)=>pairs.reduce((s,[a,b])=>s+Math.pow(a.v[i]-b.v[i],2),0)/(2*pairs.length))
+ unit=check.checked?"ポイント／日":"ポイント"
+ el("unit").textContent="高さの単位　"+unit
+ el("period").textContent=check.checked?"区間":"累計"
+ const i=+s.value,a=towns[+A.value],b=towns[+B.value]
+ el("current").textContent=period(i)+"日目";s.setAttribute("aria-valuetext",period(i)+"日目")
+ el("values").innerHTML="<span>役場間 "+distance(a,b).toFixed(1)+" km</span><span>20 km未満の全"+pairs.length+"組の半分散 "+gamma[i].toFixed(check.checked?3:2)+(check.checked?" (ポイント／日)²":" ポイント²")+"</span>"
+ el("ca").textContent=a.name;el("cb").textContent=b.name
+ el("rows").innerHTML=days.map((d,j)=>'<tr class="'+(j===i?"miya-focus":"")+'"><td>'+(j===i?"▶ ":"")+period(j)+'日</td>'+[a.v[j],b.v[j],prefecture[j]].map(v=>'<td class="text-end">'+fmt(v)+'</td>').join("")+"</tr>").join("")
+ draw()
+}
+function stop(){
+ clearTimeout(timer);timer=null;go.textContent="▶ 再生";el("values").setAttribute("aria-live","polite")
+}
+function next(){
+ const i=+s.value
+ if(i===4){stop();remember();return}
+ timer=setTimeout(()=>{s.value=String(i+1);render();next()},(days[i+1]-days[i])*520)
+}
+go.addEventListener("click",()=>{
+ if(timer!==null){stop();remember();return}
+ s.value="0";go.textContent="Ⅱ 停止";el("values").setAttribute("aria-live","off");render();next()
+})
+for(const box of [s,A,B,check]){
+ box.addEventListener("input",()=>{stop();render()})
+ box.addEventListener("change",()=>{stop();render();remember()})
+}
+restore(null);render()
+new ResizeObserver(draw).observe(svg)
+})()
+</script><footer>集計日の間は補間しません。二つの町を選び、同じ日の棒を比べてください。高さは期間ごとに同じ尺度です。累計と1日平均で目盛りが変わります。</footer></main></body></html>

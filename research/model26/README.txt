@@ -1,0 +1,1 @@
+第26稿・検証ノート16。Python と NumPy、SciPy 1.12以上を用い python -B reproduce.py で18表を再計算します。miyazaki.csv は別の比較です。back.py と第10回の資料は著者保存版にあります。掲載順の試算は実地の採点対象外です。

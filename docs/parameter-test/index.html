@@ -1,0 +1,65 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9万票の不足は、人数から読めたか｜宮崎県知事選の追加実験</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#1b343a;font:16px/1.8 "Yu Gothic UI","Meiryo",sans-serif;font-variant-numeric:tabular-nums}main{max-width:925px;margin:auto;padding:30px 18px 80px}header,section,details{margin:0 0 18px;background:white;border-radius:15px;padding:clamp(15px,4vw,36px)}header{background:#123d42;color:white}header small{color:#b3eddb}h1{font-size:clamp(23px,4vw,34px);line-height:1.45}h2{font-size:1.27rem;line-height:1.55;margin:0 0 12px}p{margin:12px 0 0}strong,a,summary{color:#07685d}small,.note{font-size:.88rem;color:#506267}summary{cursor:pointer;font-weight:bold}.bar{position:relative;height:13px;background:#eff2ed;margin:4px 0 12px}.bar i{display:block;height:100%;background:#0b8278}.bar b{position:absolute;left:66.928%;width:2px;background:#253e3d;height:23px;top:-5px}.read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}.read output{font-size:1.18rem;color:#865007;font-weight:bold}label{display:block;margin:14px 0 0}input{width:100%;accent-color:#087869;min-height:26px}button{background:#f2f7f5;border:1px solid #98bbb5;color:#075d53;border-radius:9px;min-height:40px;padding:7px 12px;font:inherit;margin:6px 4px 0 0;cursor:pointer}.box{background:#eff8f5;padding:13px;border-radius:10px;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:clamp(12px,2.2vw,15px);margin:14px 0}th,td{text-align:right;padding:8px 5px;border-bottom:1px solid #e0eae6}th:first-child,td:first-child{text-align:left}th{color:#235c59;background:#f2f7f5}em{font-style:normal;color:#974917}li{margin:5px 0}ul{padding-left:1.25rem}.formula{font-family:Georgia,serif;font-size:1.06em;overflow-wrap:anywhere}
+</style>
+<main>
+<header><small>宮崎県知事選　｜　第18稿の別実験　・　資料基準日 2026年12月28日</small>
+<h1>9万票の不足は、人数から読めたか？</h1>
+<p>期日前投票の進み方を加えると、何人が投票するかの見積もりは改善しました。では、誰に何票入るかまで分かるでしょうか。</p></header>
+<section><h2>01　同じ12万470票差を、何通りで作れる？</h2>
+<p>東国原氏と河野氏の二人に入る票のうち、東国原氏に入る割合を動かせます。15日目までの人数から二人分を約51万8,914票と置き、先に投票した人と残りの人に分けます。</p>
+<label for="a" class="read">15日目までの分　約22万2,112票<output id="va"></output></label><input type="range" id="a" min="45" max="80" step="any">
+<label for="b" class="read">残りの分　約29万6,802票<output id="vb"></output></label><input type="range" id="b" min="35" max="85" step="any">
+<div class="box" aria-live="polite"><div class="read"><b>推計した票差</b><output id="pred"></output></div>
+<div class="bar"><i id="fill"></i><b></b></div><div class="read"><span id="diff"></span><small>縦線は実際の12万470票差</small></div>
+<div id="need"></div></div>
+<button id="reset">両方をAI平均に戻す</button><button id="solve">残りの割合を逆算</button><button id="same">両方を同じ割合で逆算</button>
+<p class="note">棒は0～18万票。範囲外でも数値はそのまま表示します。最初の配分は4モデルの候補別平均票から計算した52.929％です。元の予想との差は、二人の合計票を更新したためです。</p>
+<p>二つの割合をそれぞれ45～80％の間で0.05ポイントずつ動かすと、49万1,401通りのうち<strong>4,723通り</strong>で実際の票差の±1,000票以内に入りました。これは格子の数です。実際に各層がどちらへ投票したか、その確率は決まりません。</p>
+</section>
+<section><h2>02　最終日の人数を伏せたら？</h2>
+<p>各日までの資料と前回分で、期日前最終累計を推計しました。下の数字は市町村ごとの外れの大きさを26地域で平均した人数です。小さい方が正確です。</p>
+<table><thead><tr><th>集計</th><th>前回の<br>残り率</th><th>自地域の<br>伸び</th><th>近隣4の<br>伸び</th><th>他25の<br>伸び</th></tr></thead><tbody><tr><td>3日</td><td>1,890</td><td>1,254</td><td>606</td><td>990</td></tr><tr><td>6日</td><td>1,695</td><td>1,146</td><td>532</td><td>301</td></tr><tr><td>10日</td><td>1,289</td><td>858</td><td>321</td><td>405</td></tr><tr><td>13日</td><td>589</td><td>329</td><td>223</td><td>204</td></tr><tr><td>15日</td><td>300</td><td>172</td><td>178</td><td>98</td></tr></tbody></table>
+<p>15日目では、自地域の伸びを使うと24地域で前回残り率より改善しました。例えば高千穂町では誤差が326人から89人へ、五ヶ瀬町では64人から約2人へ縮みました。全体では他25地域の単純平均がこの日の4方法で最小です。</p>
+<p class="note">「伸び」は直近の区間で前回の同じ期間より1日当たり何ポイント多く投票したかです。前回並みの残り人数に、その伸びを残り日数分だけ加えます。自地域を含む県全体の名簿加重平均と、他25地域の単純平均は区別しました。五時点とも同じ最終値を採点に使っています。</p></section>
+<section><h2>03　人数を読む材料と、票差を読む材料</h2>
+<p><em>ここからは他地域の今回の開票結果を学習に使った事後検算です。</em> 県を帯状に切り分け、順番に一帯の答えを隠しました。87通りの切り方で、市町村ごとの絶対誤差を平均し、その中央値を示します。</p>
+<table><thead><tr><th>追加する材料</th><th>投票者数<br>人</th><th>票差<br>票</th></tr></thead><tbody><tr><td>追加なし</td><td>327</td><td>419</td></tr><tr><td>6日累計率の前回差</td><td>309</td><td>338</td></tr><tr><td>4～6日目の伸び</td><td>316</td><td>336</td></tr><tr><td>11～13日目の伸び</td><td>248</td><td>480</td></tr><tr><td>14～15日目の伸び</td><td>378</td><td>447</td></tr><tr><td>近隣4の6日累計率の前回差</td><td>217</td><td>454</td></tr><tr><td>10日目の近隣とのばらつき</td><td>302</td><td>446</td></tr></tbody></table>
+<p>人数の欄では参加率の変化、票差の欄では二人の票の分かれ方の変化を学習しました。票差の欄は人数の式を全行で固定しています。近隣4とは役場間の距離が近い4市町村です。</p>
+<p>6日累計を既に使う式に前回6日累計率を加えると338票から332票。ところが、追加なしも含めて毎回内側で選び直すと<strong>394票</strong>へ悪化しました。宮崎市を除くと、4～6日目の伸びの優位も逆転しました。</p></section>
+<section><h2>04　何通りも試せば、偶然でも当たる？</h2>
+<p>基準の式で説明できないずれを町の間で4,999回並べ替え、同じ改善幅が出る頻度を調べました。</p>
+<table><thead><tr><th>対象と変数</th><th>個別</th><th>候補探索込み</th></tr></thead>
+<tbody><tr><td>票差・4～6日目</td><td>1.14％</td><td>30.58％</td></tr>
+<tr><td>投票者数・近隣4の6日累計</td><td>0.58％</td><td>18.72％</td></tr>
+<tr><td>6日累計採用後の票差・前回6日累計率</td><td>31.30％</td><td>92.48％</td></tr></tbody></table>
+<p>上の2行は各23候補、最後の行は21候補で最もよい結果を取り出すところまで繰り返しました。町の規模の違いや空間的な相関は、自由な並べ替えでは再現できません。数字は探索の影響をみる参考値です。</p>
+<p>別に、町の位置だけを入れ替えた試算も行いました。近隣4を使う方法の五時点の相対誤差平均が実配置と同等以下になった割合は1.50％。近隣数を1・2・4・8から選ぶと18.52％でした。</p></section>
+<section><h2>05　次の選挙で何を残す？</h2>
+<p>同じ時刻に、地域別の投票人数と、調査で聞いた候補別の配分を別々に残します。投票済み・投票予定・行かない・未定を分け、回答者数、無回答、調査方法、調査時刻と公表時刻も記録します。調査を追加した組と追加しない組を開票前に固定し、投票人数と票差を別々に採点します。</p>
+<p>4モデルの参照履歴は不明です。ここで加えたのは公表された予想表にない変数です。天候、政治不信、候補への忌避などの寄与はこの集計からは特定できません。</p></section>
+<details><summary>計算式・検算範囲・原資料の記録</summary>
+<p>二人の票をH、Kとし、q＝H/(H＋K)、参加割合p＝投票者数/名簿登録者数N、r＝二人票/投票者数。添字0が前回です。期日前累計人数をE、d日目の累計率前回差をX(d)とします。</p>
+<p class="formula">X(d) = E(d)/N − E₀(d)/N₀<br>V(d) = [X(d) − X(d′)] / (d − d′)<br>予想最終累計 = E(d) + N[(E₀(16) − E₀(d))/N₀ + (16 − d)V]</p>
+<p>d′は前の集計日、初回は0日です。Vを0、自地域の値、他地域の平均などに替えます。予想は観測済み以上、名簿人数以下に制限します。</p>
+<p class="formula">二人計の推計 S = Σ N r₀ [p₀ + X(15)]<br>15日目までの二人票 A = Σ r₀ E(15)<br>票差 G = A(2q₁ − 1) + (S − A)(2q₂ − 1)<br>逆算 q₂ = [G + S − 2Aq₁] / [2(S − A)]</p>
+<p>期間別の二人票の比率は不明なので前回のr₀を両期間に置きました。実際の二人計505,270票での配分61.921％と、推計二人計で逆算した61.608％は分母が違います。</p>
+<p>空間分割の票差では q − q₀ = a + bq₀ + cZ を最小二乗で推定し、p＝p₀＋学習地域の平均変化、G＝Npr₀(2q−1) としました。参加の検算は p − p₀ = a + cZ。Zは追加候補です。6日累計を採用済みの式にはX(6)も入れます。切り分けのたびに学習し直し、予測割合は0～1に収めました。分割は独立した87回の選挙ではありません。</p>
+<p>参照資料は第18稿と保存済みの集計表に基づきます。投票日朝の全モデルの閲覧資料、最終集計の原PDF、記事原文は今回再確認できていません。旧集計からは期日前最終累計だけを使い、川南町の投票者数は第18稿の訂正値7,685人を使いました。</p>
+<ul><li><a href="https://news.yahoo.co.jp/expert/articles/93e3655bee0a2a9ee96ae5f481ad7f55d506b5a8">萩原雅之「＜最速分析＞東国原氏はなぜゼロ打ちで当確したか――宮崎県知事選を出口調査、情勢報道、AI予測から読む」</a></li><li><a href="https://www.facebook.com/masashi.hagihara/posts/pfbid0TNcp3eQ6fuhyT7YaxJUhKMTzXx5G86ygG5X4SDopdaVoVXAH7bDHMALFiCKuSJPJl">萩原雅之、投票日朝の公開投稿</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/113304/113304_20261214095839-1.pdf">県選管・選挙人名簿登録者数</a></li><li><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P05-v3_0.html">国土交通省・国土数値情報「市町村役場等及び公的集会施設」</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/73589/73589_20221228144751-1.pdf">宮崎県選管・第21回知事選 確定投票結果（訂正版）</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/113304/113304_20261228170355-1.pdf">県選管・第22回知事選 確定投票結果（12月28日訂正）</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/73589/73589_20221226000411-1.pdf">宮崎県選管・第21回知事選 確定開票結果（候補者別）</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/113304/113304_20261228003234-1.pdf">宮崎県選管・第22回知事選 確定開票結果（候補者別）</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/114930/114930_20261214103343-1.pdf">県選管・期日前投票の状況（3日分）</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/115012/115012_20261217100455-1.pdf">県選管・期日前投票の状況（6日分）</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/115096/115096_20261221102859-1.pdf">県選管・期日前投票の状況（10日分）</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/115172/115172_20261223222036-1.pdf">県選管・期日前投票の状況（13日分）</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/115218/115218_20261225214200-1.pdf">県選管・期日前投票の状況（15日分）</a></li><li><a href="https://www.pref.miyazaki.lg.jp/documents/113304/113304_20261227114246-1.pdf">期日前投票者数の最終集計</a></li></ul></details>
+</main>
+<script>
+const A=222112.30553551824,S=518913.82221220765,B=S-A,goal=120470,q=257050/485650,el=k=>document.getElementById(k),a=el('a'),b=el('b'),fmt=v=>Math.round(v).toLocaleString('ja-JP'),pct=x=>(100*x).toFixed(3)+'％'
+function render(){
+ const x=a.valueAsNumber/100,y=b.valueAsNumber/100,g=A*(2*x-1)+B*(2*y-1)
+ el('va').textContent=pct(x);el('vb').textContent=pct(y)
+ el('pred').textContent=fmt(g)+'票';el('diff').textContent=(Math.abs(goal-g)<0.5?'実際と一致':fmt(Math.abs(goal-g))+'票'+(g<goal?'不足':'超過'))
+ el('fill').style.width=Math.min(100,Math.max(0,g/1800))+'%'
+ el('need').textContent='この条件で実際の票差に届く残りの割合　'+pct((goal+S-2*A*x)/(2*B))
+}
+function reset(){a.value=b.value=100*q;render()}
+el('solve').onclick=()=>{b.value=50*(goal+S-2*A*a.valueAsNumber/100)/B;render()}
+el('same').onclick=()=>{a.value=b.value=50*(goal/S+1);render()}
+el('reset').onclick=reset;a.oninput=b.oninput=render;reset()
+</script></html>

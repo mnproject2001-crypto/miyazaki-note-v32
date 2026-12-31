@@ -1,0 +1,106 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>福岡｜約12万通りの後、何を測るか</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#16354b;font:16px/1.88 "Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}main{max-width:946px;margin:auto;padding:24px 17px}header{padding:13px 7px}header b,strong,a{color:#096563}a{text-underline-offset:4px}h1,h2,h3{line-height:1.45;margin:.35em 0 .7em}h1{font-size:clamp(26px,4vw,41px)}h2{font-size:clamp(20px,3vw,26px)}h3{font-size:17px}p{margin:.85em 0;overflow-wrap:anywhere}section{background:white;border-radius:15px;border:1px solid #d9e3e2;margin-bottom:18px;padding:clamp(15px,3vw,30px)}table{min-width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:14px}td,th{padding:8px 12px;text-align:right;border-bottom:1px solid #dae3e0}th{background:#ecf4f5}td:first-child,th:first-child{position:sticky;left:0;white-space:normal;min-width:135px;text-align:left;background:#eef5f4}tr:last-child td{border-bottom:none}.scroll{overflow:auto;max-width:100%;border:1px solid #d5e0e4;border-radius:8px}nav{display:flex;flex-wrap:wrap;gap:7px 19px;font-size:14px}.formula,.note{background:#e8f5f2;border-radius:8px;padding:12px 17px}.note{background:#fff4d4;color:#624b1b;font-size:14px}label{display:block;margin:10px 0;font-weight:bold;font-size:14px}input{width:100%;accent-color:#0a736c;margin:9px 0;padding:0;cursor:pointer}output{float:right;color:#026861}select,button{font:inherit;padding:7px 14px;border-radius:10px;color:#173548;background:white;border:1px solid #bccbcf;cursor:pointer}button[aria-pressed=true]{background:#19405b;color:white}#actions{display:flex;gap:8px;flex-wrap:wrap;font-size:14px}.inner{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin:18px 0}.inner>div{min-width:0}.stat{background:#edf5f6;border-radius:12px;padding:17px 20px}.stat strong{font-size:34px;display:block;line-height:1.5}.rail{height:16px;border-radius:3px;background:#d5e3e6;margin:12px 0;position:relative;overflow:hidden}.rail i{display:block;height:16px;background:#087b73}.rail:after{position:absolute;top:0;left:50%;height:100%;border-left:2px dashed #17364c;content:''}.fine,small{font-size:14px;color:#52697a}#tip{font-size:15px}.badge{display:inline-block;font-size:13px;font-weight:bold;color:#8d412c;background:#ffece2;border-radius:5px;padding:2px 9px;margin-bottom:9px}
+@media(max-width:650px){main{padding:12px 9px}.inner{display:block}.stat{margin-top:12px}body{font-size:15px}td,th{font-size:12px;padding:8px}td:first-child,th:first-child{min-width:106px}button{padding:6px 10px}}
+@media print{.scroll{overflow:visible}table{white-space:normal;break-inside:avoid}td,th{padding:4px;font-size:9pt}#sim,nav{display:none}section{border:none;padding:0}h2{break-after:avoid}}
+</style><main id="top"><header><b>福岡市長再選挙　／　第26稿からの追加実験</b>
+<h1>約12万通りの後、何を測るか</h1>
+<nav><a href="#sim">仮定を試す</a><a href="#m2">予測の採点</a><a href="#m3">比較相手</a><a href="#m4">7区の変化</a><a href="#m7">時間の効果</a><a href="#m8">収集するデータ</a></nav></header>
+<section id="sim"><span class="badge">仮想実験　実際の当選確率ではありません</span>
+<h2>どの数字を動かすと、見込みが変わる？</h2>
+<div id="actions"><button aria-pressed="true">数値調査</button><button aria-pressed="false">記事の一語</button><button aria-pressed="false">前回の票差</button></div>
+<div class="inner"><div>
+<div id="poll"><label>稲富氏の二人内の割合 <output id="sl"></output><input type="range" id="share" min="30" max="70" value="45"></label>
+<label>二人の実回答数 <output id="nl"></output><input type="range" id="num" min="100" max="1500" step="100" value="400"></label>
+<label>相対投票確率（稲富側÷新村側）<output id="tl"></output><input type="range" id="tr" min="80" max="120" value="100"></label><div class="fine">同じ二人の支持者が、それぞれどれだけ投票するかの仮定です。1なら同じです。</div></div>
+<div id="phrase" hidden><label>仮の一報　<select id="side"><option value="-1">新村氏やや先行</option><option value="1">稲富氏やや先行</option></select></label><label>一報に置く重み <output id="wl"></output><input type="range" id="weight" min="0" max="100" value="100"></label><div class="fine">100日後の試算です。0は記事を使わず、1は原案のまま。重みの適正値は未確認です。</div></div>
+<div id="move" hidden><label>他11人の票数に対する追加票の規模 <output id="ml"></output><input type="range" id="add" min="0" max="100" value="25"></label>
+<label>追加票のうち新村氏に入る割合 <output id="ql"></output><input type="range" id="portion" min="0" max="100" value="60"></label><div class="fine">二人の元票を保ち、追加票の行き先だけを替えます。個人の投票先を推定したものではありません。</div></div>
+</div><div class="stat" aria-live="polite"><span id="label"></span><strong id="pval"></strong><div class="rail"><i id="fill"></i></div><div id="detail"></div><small id="extra"></small></div></div>
+<div id="tip" class="note"></div></section><section><h2>追加検算で分かったこと</h2><p>福岡市長再選挙の追加検算　／　第26稿と事前登録案は変更していません</p>
+<p><strong>同じ「やや先行」でも、誰を追う側に置くかで数字が変わります。</strong> 福岡の初回で、稲富氏の票を調氏の票で割ると1.913倍。新村氏の票で割ると1.467倍。稲富氏の票を1票も動かさずに、対数比が0.265変わります。24選挙における従来式の平均絶対誤差0.192より大きな違いです。これは順位を読み違えたことによる予測誤差ではなく、測る対象の違いです。</p>
+<p>まず二人の組を記録し、次に、その組についての証拠がどれくらい確かかを測る。この順序で補正を検討します。以下は過去の集計と仮想例です。新しい実在の福岡の情勢調査を使っていません。</p>
+</section><section id="m1"><h2>1　同じ式に一つだけ変数を足す</h2>
+<p>添付ZIPの119,871行を開き、20種類の式ごとに件数、追加変数なしの最小誤差、全体の最小誤差を照合しました。機械学習等の51行は別枠です。平均絶対誤差をMAEと書きます。単位は得票比の自然対数です。MAEの値をそのまま得票率のポイントに換算することはできません。</p>
+<p>式の形、形のパラメータ、切片、ほかの変数、罰則をそろえ、一つの変数の有無を対にしました。ほかに変数がない場合、罰則がかからない共通の基準行を使いました。各変数31,464対です。同じ24選挙を繰り返し使い、似た式も多く含まれます。下表の割合は、この探索範囲内の記述値です。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>足した変数</th><th>MAEが減った割合</th><th>MAE改善の中央値</th><th>全体の上位1,199行に登場</th></tr></thead><tbody><tr><td>候補者数の対数</td><td>68.3％</td><td>＋0.00258</td><td>1,131</td></tr><tr><td>現職がどちらの候補か</td><td>61.4％</td><td>＋0.00372</td><td>434</td></tr><tr><td>現職が出馬したか</td><td>29.3％</td><td>−0.00353</td><td>491</td></tr><tr><td>市長選か</td><td>18.2％</td><td>−0.00515</td><td>82</td></tr><tr><td>調査から投票までの日数</td><td>4.3％</td><td>−0.00870</td><td>44</td></tr></tbody></table></div>
+<p>候補者数と現職の側は、次も記録する価値があります。ただし、候補者数を足したときの合計対数予測密度の改善中央値は−0.477、現職の側は−0.082。点の誤差が小さくなっても、実際の結果の付近に十分な確率を配れたとは限りません。自民側の符号が未照合の例もあるため、政治的な影響の有無はこの表から判定できません。</p>
+</section><section id="m2"><h2>2　候補者が多いと、なぜ差が大きく見えるのか</h2>
+<p>過去24選挙の原票から y＝ln（記事で先に置いた人の票／比較相手の票）を再計算。段階別の平均に、候補者数 K の自然対数を足します。報道の区分は従前の「競る」「やや」「先行」のままです。追加変数に罰則をかけない条件で、次の式を訓練側だけで当て直しました。</p>
+<p class="formula"><strong>補正候補式　ŷᵢ＝ȳ群＋β（ln Kᵢ − 群内の平均 ln K）</strong></p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>調べ方</th><th>採点数</th><th>段階平均</th><th>候補者数を追加</th><th>判定</th></tr></thead><tbody><tr><td>1選挙ずつ隠す</td><td>24</td><td>0.19241</td><td>0.18945</td><td>改善12件、悪化12件</td></tr><tr><td>同じ投票日をまとめて隠す</td><td>24</td><td>0.19345</td><td>0.19128</td><td>わずかに改善</td></tr><tr><td>調査最終日より前に開票した例だけで学習</td><td>17</td><td>0.21552</td><td>0.22180</td><td>悪化</td></tr><tr><td>2024年までで学習、2025年以降で採点</td><td>11</td><td>0.16746</td><td>0.17259</td><td>悪化</td></tr><tr><td>東京を除いた1件外し</td><td>23</td><td>0.18625</td><td>0.19731</td><td>悪化</td></tr><tr><td>原表の「追う側の記載順×」4件を除く</td><td>20</td><td>0.19669</td><td>0.21372</td><td>悪化</td></tr></tbody></table></div>
+<p>時間順の17件は、すべての群に訓練例が2件以上ある場合のみ。どの行も二つの式を同じ対象で比較しています。比較する行によって採点対象は異なります。分類を決めた時点は実際の投票後です。</p>
+<p>現職の側は、記事のAなら＋1、Bなら−1、二人のどちらでもなければ0としました。1件外しは0.19821、時間順は0.20988、2025年以降では0.18352。候補者数と両方入れると時間順では0.28019です。二つの変数を一つずつ記録しても、同時に補正係数を与える根拠はまだ弱いと判断します。現職を一人も含まない再選挙に現職効果を流用することも避けます。</p>
+</section><section id="m3"><h2>3　4件の分母を点検する</h2>
+<p>記事の相手と実際の次点が違った4件について、同じ先頭候補のまま分母を仮に替えました。開票後の次点は事前の入力にできません。これは、どれほど違うものを測っていたかを見る実験です。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>選挙</th><th>記事で比較した相手の票</th><th>実際の次点票</th><th>元の対数比からの減少</th></tr></thead><tbody><tr><td>徳島県知事</td><td>85,956</td><td>100,309</td><td>0.1544</td></tr><tr><td>福岡市長</td><td>71,964</td><td>93,824</td><td>0.2653</td></tr><tr><td>東京都知事</td><td>1,283,262</td><td>1,658,363.406</td><td>0.2564</td></tr><tr><td>京都府知事</td><td>149,330</td><td>181,998</td><td>0.1978</td></tr></tbody></table></div>
+<p>段階内で中心を引いた ln K を u と書くと、β＝Σuᵢyᵢ／Σuᵢ² です。相手を替えた場合の傾きの変化は、次式で再計算できます。</p>
+<p class="formula"><strong>β元 − β変更後 ＝ Σ｛uᵢ ln（次点票ᵢ／記事の相手票ᵢ）｝／Σuᵢ²</strong></p>
+<p>4件とも変更するとβは0.15024から0.08848へ約41％縮みます。東京だけで0.05751の低下です。東京は候補者数56人で、Σuᵢ² の46.5％を占めます。4件自体を抜くとβは0.00053。ただし候補者数の多い例も失うため、4件がすべての原因とは断定できません。</p>
+<p>「やや」から3件、「先行」から1件を除く全120通りのうち、βの絶対値がこの4件を除いた場合以下になるのは2通りでした。逆にMAEが悪化するのは60通り。群内で実績を10万回入れ替えた傾きの両側参考値は全24件で約0.138です。これらは変数を事後に選んだ探索であり、有意性を確定する検定には使いません。</p>
+<p>今後は、①比較する二人を開票前に固定する、②相手が複数なら全員と数値を保存する、③「先頭と次点の差」と「指定した二人の比」は別に採点する、という扱いが優先です。相手の明示がない記事から、稲富氏対新村氏の比を作らないことも補正の一つです。</p>
+</section><section id="m4"><h2>4　福岡では、何が動けば票差が変わるか</h2>
+<p>11月の二人の合計は231,491票、稲富氏のリードは43,843票。ほかの11人は361,232票です。2位と3位の差は618票。二人だけに注目すると、前回の有効票の約61％が計算の外に出ます。</p>
+<p>各区 i の二人内での稲富氏の割合を pᵢ、同区の二人の合計が市全体の二人計に占める割合を wᵢ とします。市全体の割合 p＝Σwᵢpᵢ。前後の差を二つに厳密に分けられます。</p>
+<p class="formula"><strong>Δp ＝ Σ（新旧 pᵢ の平均）Δwᵢ ＋ Σ（新旧 wᵢ の平均）Δpᵢ</strong></p>
+<p>一つ目が「どの区からどれだけ票が出たか」、二つ目が「同じ区で二人の配分がどう変わったか」です。区の総投票率や期日前累計を、そのまま wᵢ に置くことはできません。二人以外に投票した人を含むためです。</p>
+<p>7区で pᵢ を固定し、二人の合計票だけを各区で独立に最大±20％動かす試験では、全128端点で稲富氏の二人内の割合は58.38〜60.57％、得票比は1.403〜1.536でした。初回は59.47％、1.467倍です。これは仮定した範囲での上下限です。分母が正の一次式同士の比なので、各区の倍率を他の区を固定して動かすと単調か一定になり、端点で極値を確かめられます。</p>
+<p>逆転に必要な変化も計算できます。二人の元票が変わらず、新たに二人に加わる票の合計を M、そのうち新村氏の取り分を q とした場合、同票の条件は次の通りです。</p>
+<p class="formula"><strong>M（2q − 1）＝ 43,843</strong></p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>仮に二人へ加わる票</th><th>同票になる新村氏の取り分</th></tr></thead><tbody><tr><td>他11人の票の10％相当</td><td>100％でも届かない</td></tr><tr><td>25％相当の90,308票</td><td>74.27％</td></tr><tr><td>50％相当の180,616票</td><td>62.14％</td></tr><tr><td>100％相当の361,232票</td><td>56.07％</td></tr></tbody></table></div>
+<p>したがって、前回の投票先別に、今回は誰に投票するか、未定か、棄権予定かを同じ調査で聞けると有用です。上の数値は必要条件であり、前回ほかの人に投じた個人の移動を推定したものではありません。二人の元票が異なる割合で減る場合は右辺を 137,667 r稲富 − 93,824 r新村 に替えます。r はそれぞれの元票の残存割合です。</p>
+</section><section id="m5"><h2>5　記事の一語にどの程度の重みを置くか</h2>
+<p>第26稿のAの出発点 x₀＝ln(137667／93824)、100日後の P＝0.43²＋100×0.02²、仮の「新村氏やや先行」を m＝−0.423、V＝0.224²×(1＋1/6) としました。仮の重み λ で記事の情報を弱めます。</p>
+<p class="formula"><strong>P′＝1／(1／P＋λ／V)　　x′＝P′(x₀／P＋λm／V)</strong></p>
+<p>稲富氏の得票が新村氏を上回る見込みを Φ(x′／√P′) と置きます。Φ は標準正規分布の累積確率です。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>記事の重み λ</th><th>比の中央値</th><th>稲富氏が上回る確率</th></tr></thead><tbody><tr><td>0　記事を使わない</td><td>1.467</td><td>79.06％</td></tr><tr><td>0.25</td><td>0.988</td><td>48.63％</td></tr><tr><td>0.50</td><td>0.863</td><td>29.82％</td></tr><tr><td>0.75</td><td>0.806</td><td>18.56％</td></tr><tr><td>1　原案</td><td>0.774</td><td>11.70％</td></tr></tbody></table></div>
+<p>中央値が同数になる重みは約0.236です。この数字は採用すべき重みを表しません。もともとの予想の向きが、記事の扱いにどれほど左右されるかの境目です。過去の「この表現のときの得票比」を、得票比から報道が出る確率の代わりとして使っており、情報の重複があり得ます。重みを0.25などに一律に変更することは勧めません。</p>
+<p>ここで重要なのは、同じ二人の名前と優劣が記事に明記されているかです。転載・同じ調査の別記事は一件として扱い、記事の本数を掛け算しません。同じ二人を明示しない「競る」だけの一報は、記載順の点検用に残します。</p>
+</section><section id="m6"><h2>6　数値調査があったときの補正</h2>
+<p>二人の実回答数を a、b とし、支持者が投票を実行する確率をそれぞれ tA、tB とします。支持を変えず、投票の有無だけが異なる単純な状況なら、調査値の補正は次のように書けます。</p>
+<p class="formula"><strong>y補正＝ln(a／b)＋ln(tA／tB)</strong></p>
+<p>第26稿の数値調査欄に合わせ、P＝0.43²、観測分散 R＝0.20²＋1.5(1/a＋1/b)、更新の重み P／(P＋R) としました。記事の一語を使う前節とは別の試験です。1.5は標本分散の倍率です。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>同じ45対55の回答割合</th><th>二人の実回答数</th><th>調査の重み</th><th>稲富氏が上回る確率</th></tr></thead><tbody><tr><td>45対55</td><td>100</td><td>64.8％</td><td>50.8％</td></tr><tr><td>180対220</td><td>400</td><td>77.0％</td><td>37.4％</td></tr><tr><td>450対550</td><td>1,000</td><td>80.1％</td><td>33.1％</td></tr></tbody></table></div>
+<p>180対220で tA／tB を0.9、1、1.1と仮定し、調査値を補正してから更新すると、確率は23.69％、37.35％、51.34％です。相対倍率1.1は投票率の10ポイント差とは限りません。この試験では倍率を既知と仮定しています。実際は候補別の投票確実度を実行動に照らして較正し、倍率の推定誤差と調査値との共分散も扱います。独立な追加誤差であれば対数倍率の分散をRに足せます。既に投票見込みを加重した調査には重ねて補正しません。</p>
+<p>全回答者数から、二人の実回答数は決まりません。加重後の支持率しか公表されない場合は、抽出方式、設計効果、実効標本数の有無を調べます。未定者や他候補を、理由なく二人へ比例配分しません。</p>
+</section><section id="m7"><h2>7　時間を入れた効果を検算する</h2>
+<p>再選挙6例で両候補の得票比の対数がどれだけ変わったかを用い、毎回1例を隠しました。残り5例のゼロ周りの二乗平均を V とし、変化の平均を0と仮定します。d はその選挙の間隔日数、d平均 は学習側5例の平均日数です。大きい対数予測密度ほど高得点です。密度なので値がゼロで最良とは限りません。</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>幅の置き方</th><th>6件の合計対数予測密度</th></tr></thead><tbody><tr><td>V だけ</td><td>−4.748</td></tr><tr><td>V＋0.02²×d</td><td>−4.474</td></tr><tr><td>V＋0.02²×d平均</td><td>−4.325</td></tr><tr><td>max(0, V−0.02²×d平均)＋0.02²×d</td><td>−4.996</td></tr><tr><td>変化の分散を日数比例のみで推定</td><td>−5.228</td></tr><tr><td>全期間の幅が未知として t 分布で予測</td><td>−4.516</td></tr></tbody></table></div>
+<p>今回の定義では、添付報告書の「今の式」−4.75を、期間全体の幅だけの計算で再現できました。100日後の79.06％には日数項が入っています。再選挙6例の元の採点コードは添付ZIPに含まれないため、方式の対応は確定していません。</p>
+<p>日数と結果の対応を全120通りに入れ替えたところ、実際の日数との対応と同点以上が85通りありました。日数を使った式の改善だけを見て、時間の経過で分散が増えたと判断できません。6例の初回比は1.01〜1.16倍で、福岡の1.47倍はその外側です。日付だけを増やすより、同じ調査主体・同じ質問・同じ候補の組で複数時点の測定値を残すことを優先します。</p>
+</section><section id="m8"><h2>8　福岡で何を追加記録するか</h2>
+<div class="scroll" tabindex="0"><table><thead><tr><th>優先</th><th>開票前に保存する数値</th><th>扱い方</th></tr></thead><tbody><tr><td>1</td><td>指定二人の数値、他候補の内訳、未定率、候補者の増減</td><td>比較相手の取り違えを防ぐ。二人への集中度と二人内の比を分ける</td></tr><tr><td>2</td><td>前回の投票先×今回の意向×投票の確実度。各セルの人数</td><td>他候補からの流入、離脱、棄権の仮定を検査。少数セルは統合・部分共有</td></tr><tr><td>3</td><td>二人の実回答数、方式、回答者構成、加重前後、調査ID</td><td>標本誤差と方式差を反映。転載を重複計上しない</td></tr><tr><td>4</td><td>同じ方式による複数時点の調査、調査期間、回答者重複</td><td>水準と変化速度を分ける。差の分散は R₁＋R₂−2共分散</td></tr><tr><td>5</td><td>7区別の有権者数、期日前の累計と増分、曜日・天候・会場変更</td><td>人数の見込みに使用。支持配分は区別の別資料で検証</td></tr><tr><td>6</td><td>候補への支援表明や撤回の一次資料、公表時刻、報道量</td><td>出来事の前後を比較。見出しやSNS件数を票に直接換算しない</td></tr></tbody></table></div>
+<p>候補者数を細かく見るなら、候補者別の同じ調査で、二人への集中度 C＝(a＋b)／候補を挙げた全回答と、有効候補者数 1／Σsⱼ² を記録します。sⱼ は候補を挙げた人の中での各候補の比率です。未定率を別に残します。実際の開票後の得票から作った有効候補者数を、その選挙の説明変数には使いません。</p>
+<p>地理的な偏りの補正には、区別の回答構成と推定する投票者構成を対比します。7区で個別に自由な係数を推定する前に、区内の支持配分を固定した試験を基準に置きます。SNSで確認された増減は、異なる調査で同じ変化が出るかを探すための日付情報として扱います。</p>
+</section><section id="m9"><h2>9　結論と採点計画</h2>
+<p>第26稿のA・B・Cを維持します。新しい情報を使う比較は、まず①記事で指定された相手と方向が一致した場合だけの更新、②実数調査が得られた場合の投票確実度による補正、の二つに絞ります。①で見送った場合は元の出発分布を残し、見送った割合も報告します。②は候補別投票性向を較正できる場合のみ実施。未測定の係数を後付けしません。</p>
+<p>更新の有無で採点できる選挙を変えず、開票前に保存した時点ごとに、指定二人の対数比の絶対誤差、予測密度、区間スコアを並べます。二人の上下についてはブライアスコアも記録。福岡の一回だけで最適な重みや較正の良さは決まりません。次の独立した選挙でも同じ決め方で採点します。</p>
+</section><section id="m10"><h2>資料と再計算範囲</h2>
+<p>添付の総当たり報告書、全件ZIP、要約、機械学習表、動き方の表を使用。既存の calibration_data.csv と rerun_precedents.csv は第26稿の保存版とバイト照合しました。7区は同稿の wards_nov.csv を使いました。補助試験の得票は<a href="https://www.city.fukuoka.lg.jp/senkan/senkyo/shisei/documents/r08shi_kaihyoketuryo.pdf">福岡市</a>、<a href="https://www.senkyo.metro.tokyo.lg.jp/election/tochiji-all/tochiji-sokuhou2024/result/result-detail-7">東京都</a>、<a href="https://www.pref.kyoto.jp/senkyo/documents/chijikaihyokekka20260405.pdf">京都府</a>、<a href="https://www.pref.tokushima.lg.jp/file/attachment/894755.pdf">徳島県</a>の開票資料で点検。現職の側の照合先は input/role.csv に記録しました。</p>
+<p>全119,871行の集計を読み直し、基準式と説明変数を加えた4条件のMAE・RMSEを掲載桁まで再現。元の全モデルの学習、元の300回の並べ替え、入れ子選択、各動力学モデルの乱数試行は未再現です。別に行った傾きの10万回の並べ替え、除外試験、再選挙の採点は付属コードで再実行できます。添付の動き方330行中、最良の対数尤度から2以内の68行で、新村氏やや先行時の確率は5.16〜34.64％でした。試した仮定の範囲であり、信頼区間ではありません。</p></section><a href="#top">先頭へ戻る ↑</a></main>
+<script>
+const el=id=>document.getElementById(id),num=id=>+el(id).value,set=(id,s)=>el(id).textContent=s
+function cdf(z){const x=Math.abs(z), t=1/(1+.2316419*x),p=.3989422804014327*Math.exp(-.5*x*x)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z<0?p:1-p}
+const btns=[...document.querySelectorAll('button')];let mode=0
+function paint(){
+ let x=Math.log(137667/93824),P=.43**2,z=1.2815515655446
+ if(mode===0){
+  let n=num('num'),a=Math.round(n*num('share')/100),b=n-a,t=num('tr')/100,R=.2**2+1.5*(1/a+1/b),K=P/(P+R)
+  set('sl',num('share')+'%');set('nl',n+'人');set('tl',t.toFixed(2))
+  x+=K*(Math.log(a/b*t)-x);P*=1-K
+  set('tip','実回答 '+a+' 人対 '+b+' 人。調査に置く重みは '+(100*K).toFixed(1)+'％。相対投票確率を既知と置いた試算です。すでに投票見込みを加味した調査に重ねて使えません。')
+ }else if(mode===1){
+  let l=num('weight')/100,V=.224**2*7/6
+  P+=100*.02**2;let post=1/(1/P+l/V);x=post*(x/P+l*num('side')*.423/V);P=post
+  set('wl',l.toFixed(2));set('tip','同じ一報で、出発点に追加する情報量だけを変えます。転記や転載は新しい調査として加えません。')
+ }else{
+  let u=num('add'),q=num('portion'),m=361232*u/100,d=43843+m*(1-2*q/100)
+  set('ml',u+'%');set('ql',q+'%');set('label',d>0?'稲富氏が上回る票数':d<0?'新村氏が上回る票数':'同票');set('pval',Math.round(Math.abs(d)).toLocaleString('ja-JP')+'票')
+  let f=100*(137667+m*(1-q/100))/(231491+m);el('fill').style.width=f+'%';set('detail','稲富氏の二人内の割合 '+f.toFixed(2)+'％');set('extra','追加計 約'+Math.round(m).toLocaleString('ja-JP')+'票')
+  set('tip',m<43843?'この規模では全追加票を新村氏に置いても同票に届きません。':'同票の条件は、追加票のうち新村氏の取り分が約'+(50*(1+43843/m)).toFixed(2)+'％になることです。');return
+ }
+ const prob=100*cdf(x/Math.sqrt(P));set('label','稲富氏の票が新村氏を上回る確率');set('pval',prob.toFixed(2)+'％');el('fill').style.width=prob+'%';set('detail','稲富票÷新村票の中央値 '+Math.exp(x).toFixed(3));set('extra','比の中央80％区間 '+Math.exp(x-z*Math.sqrt(P)).toFixed(3)+'〜'+Math.exp(x+z*Math.sqrt(P)).toFixed(3))
+}
+btns.forEach((b,i)=>b.onclick=()=>{mode=i;btns.forEach((x,j)=>x.setAttribute('aria-pressed',j===mode));['poll','phrase','move'].forEach((k,j)=>el(k).hidden=j!==mode);paint()});document.querySelectorAll('select,input').forEach(x=>x.oninput=paint);paint()
+</script></html>
