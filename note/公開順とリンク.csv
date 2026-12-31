@@ -1,0 +1,64 @@
+﻿順,掲載日（日本時間）,ID,題名,読者用URL
+1,2027-01-01,F,福岡市長再選挙　予想を封筒に入れる前に,https://note.com/momoirohiyoko10/n/ne89e799ffa41
+2,2027-01-01,S,共通出典・照合記録,https://note.com/momoirohiyoko10/n/nedbedcefdde8
+3,2027-01-01,C01,式1　票差と中央値,https://note.com/momoirohiyoko10/n/n0ae1c8ef6593
+4,2027-01-01,C02,式2　平均を取る順序,https://note.com/momoirohiyoko10/n/n3dcf94534ac8
+5,2027-01-01,C03,式3　同じ勝率と平均を持つ二例,https://note.com/momoirohiyoko10/n/nd77ec56a55d5
+6,2027-01-01,C04,式4　正規分布を仮定した逆算,https://note.com/momoirohiyoko10/n/nc18960b24109
+7,2027-01-01,C05,式5　前回の数字を据え置く予想との比較,https://note.com/momoirohiyoko10/n/nc0add66cffdf
+8,2027-01-01,C06,式6　市町村の得票率差の変化,https://note.com/momoirohiyoko10/n/nb90525939ec2
+9,2027-01-01,C07,式7　集計した票の比を比べる,https://note.com/momoirohiyoko10/n/n37d37879a4af
+10,2027-01-01,C08,式8　距離帯別の半分散,https://note.com/momoirohiyoko10/n/necf593c79cfc
+11,2027-01-01,C09,式9　1人の変更と票差の変化,https://note.com/momoirohiyoko10/n/nf9f46f2fd446
+12,2027-01-01,C10,式10　保持率を逆算する二通りの例,https://note.com/momoirohiyoko10/n/n5769cf221516
+13,2027-01-01,C11,式11　県政を評価した層の中の割合,https://note.com/momoirohiyoko10/n/n136fca79c08c
+14,2027-01-01,C12,式12　投票参加と投票先を分ける,https://note.com/momoirohiyoko10/n/na3e0477fed35
+15,2027-01-01,C13,式13　福岡市長選の法定得票数,https://note.com/momoirohiyoko10/n/nf9cddf73dde1
+16,2027-01-01,C14,補足　80点の計算　なぜ英語のひと目盛りは5点？,https://note.com/momoirohiyoko10/n/n6c40f1f52eed
+17,2027-01-01,R01,専門の方へ　方法、不確かさ、限界,https://note.com/momoirohiyoko10/n/n522f43d4ee75
+18,2027-01-01,R02,研究1　勝敗・票差・投票率を、同じ表に置き直す,https://note.com/momoirohiyoko10/n/n689babb42bd0
+19,2027-01-01,R03,研究2　似た予想が出た理由を三つに分ける,https://note.com/momoirohiyoko10/n/n2909f4662802
+20,2027-01-01,R04,研究3　宮崎26市町村で、実際に一組ずつ隠す,https://note.com/momoirohiyoko10/n/nf560f1b54046
+21,2027-01-01,R05,研究4　何を、いつ、だれに聞くか,https://note.com/momoirohiyoko10/n/n63a5f8e22cc6
+22,2027-01-01,R06,研究5　二つの扉を、予想に使える式にする,https://note.com/momoirohiyoko10/n/ne799acbe1f34
+23,2027-01-01,R07,"研究6　9万2,020票をどこまで説明できるか",https://note.com/momoirohiyoko10/n/n93e332772583
+24,2027-01-01,R08,研究7　大差と不当選を先に問う,https://note.com/momoirohiyoko10/n/n5e100907539e
+25,2027-01-01,R09,研究8　福岡用の封筒に何を入れるか,https://note.com/momoirohiyoko10/n/n4b2b53407124
+26,2027-01-01,R10,検証ノート1　票数の表から、配分の限界を調べる,https://note.com/momoirohiyoko10/n/ne9cbed533c94
+27,2027-01-01,R11,検証ノート2　予想時点にあった数字を足す,https://note.com/momoirohiyoko10/n/n9c23464740b9
+28,2027-01-01,R12,検証ノート3　どの数字を残すか。14通りの内訳,https://note.com/momoirohiyoko10/n/nfa947d8db4a0
+29,2027-01-01,R13,検証ノート4　何を当てたいかで、選ぶ式が変わる,https://note.com/momoirohiyoko10/n/n8dbc268cadb3
+30,2027-01-01,R14,検証ノート5　「同じ資料だから似た」をどう試す？,https://note.com/momoirohiyoko10/n/ne1ad4c01629b
+31,2027-01-01,R15,検証ノート6　436票と848票。二枚の答案を裏返す,https://note.com/momoirohiyoko10/n/nd83516e99d50
+32,2027-01-01,R16,検証ノート7　234通りから選べても、朝には使えない数字,https://note.com/momoirohiyoko10/n/ndec02497f45e
+33,2027-01-01,R17,検証ノート8　金曜までの40枚と、仮の袋を使った240万回,https://note.com/momoirohiyoko10/n/neb38194dda9d
+34,2027-01-01,R18,検証ノート9　宮崎の線を、福岡まで延ばす前に,https://note.com/momoirohiyoko10/n/nf02cd3ed1dd4
+35,2027-01-01,R19,検証ノート10　福岡の封筒に、計算の約束も入れる,https://note.com/momoirohiyoko10/n/na31ea17eb45e
+36,2027-01-01,R20,検証ノート11　四つ目の目盛りを動かす,https://note.com/momoirohiyoko10/n/nd93cb02ad96a
+37,2027-01-01,R21,検証ノート12　見えない一日を、先に計算する,https://note.com/momoirohiyoko10/n/n04a758550c09
+38,2027-01-01,R22,検証ノート13　二つの扉に、同じ材料を一つずつ,https://note.com/momoirohiyoko10/n/n4528fe8cc530
+39,2027-01-01,R23,検証ノート14　箱を二つにして、答えから戻る,https://note.com/momoirohiyoko10/n/n25f3fae48699
+40,2027-01-01,R24,検証ノート15　福岡の紙には、先に空欄を作る,https://note.com/momoirohiyoko10/n/n66a26689d3a2
+41,2027-01-01,R26,検証ノート16　24件の表と、兵庫の一枚。福岡で比べる三つの式,https://note.com/momoirohiyoko10/n/n521ec2f732a7
+42,2027-01-01,R27,検証ノート17　二枚が変えた得点と、福岡の見込み,https://note.com/momoirohiyoko10/n/n99eedf769569
+43,2027-01-01,R28,"検証ノート18　11万9,871通りの採点と、割り算の下の名前",https://note.com/momoirohiyoko10/n/nb3a265d5bb60
+44,2027-01-01,R29,検証ノート19　雨と定規。観測のずれを疑い、福岡で試す,https://note.com/momoirohiyoko10/n/n1350d70cefc1
+45,2027-01-01,R25,研究補遺　投票箱を開ける前に、どこまで確率を付けられるか,https://note.com/momoirohiyoko10/n/n1b6419e5e785
+46,2027-01-01,16,第16回　最初の予想、消さずに残せますか？,https://note.com/momoirohiyoko10/n/n76a0b1e397e7
+47,2027-01-01,15,第15回　1票差で首位。それでも市長になれない？,https://note.com/momoirohiyoko10/n/nc8ce7ec0da08
+48,2027-01-01,14,"第14回　正解のレシピが、4,723通りも！",https://note.com/momoirohiyoko10/n/n518a294c09e1
+49,2027-01-01,13,第13回　二つの町の宿題、覚えていますか？,https://note.com/momoirohiyoko10/n/nd4ff458481be
+50,2027-01-01,12,第12回　あれっ、投票した人が減っていく！？,https://note.com/momoirohiyoko10/n/n331667aa4bbd
+51,2027-01-01,11,第11回　宮崎のものさし、福岡で使える？,https://note.com/momoirohiyoko10/n/n58cdc6d042fa
+52,2027-01-01,10,第10回　地図を回して87勝。丸をつけていい？,https://note.com/momoirohiyoko10/n/ncfeeaf8d6683
+53,2027-01-01,09,第9回　あと436票。近づいたのに、遠ざかった？,https://note.com/momoirohiyoko10/n/na259e6fe7ed1
+54,2027-01-01,08,第8回　私だけ、答えを見ていませんか？,https://note.com/momoirohiyoko10/n/n982af228cb49
+55,2027-01-01,07,第7回　投票所には、二つの扉がある,https://note.com/momoirohiyoko10/n/n8a109cfb554c
+56,2027-01-01,06,第6回　「よくやったね」と「次もお願い」,https://note.com/momoirohiyoko10/n/n38a569166c03
+57,2027-01-01,05,第5回　勝った町は19。では、伸びた町は？,https://note.com/momoirohiyoko10/n/nc3bdb5d5138d
+58,2027-01-01,04,第4回　どちらも80点。自慢するなら、どっち？,https://note.com/momoirohiyoko10/n/n6aa3b85d0c77
+59,2027-01-01,03,第3回　AIを替える？　読ませる資料を替える？,https://note.com/momoirohiyoko10/n/n5d11375c6868
+60,2027-01-01,02,第2回　橋を調べた4人。地面の穴は何本？,https://note.com/momoirohiyoko10/n/nc8eb204d148d
+61,2027-01-01,01,第1回　全員正解！　でも、あと9万票はどこへ？,https://note.com/momoirohiyoko10/n/n4a65c428427c
+62,2027-01-01,00,選挙結果はAIで予想できる！？　消えた9万票を追いかけて,https://note.com/momoirohiyoko10/n/n17f5f22f87a9
+63,2027-01-01,H,AIは未来を読めるのか？　数字を疑う、地質屋の研究室｜総合案内,https://note.com/momoirohiyoko10/n/nac69cd7d230a
