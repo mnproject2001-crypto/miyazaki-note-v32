@@ -65,5 +65,8 @@ document.addEventListener('click',ev=>{
   b.className='zoom';im.src=media(mov.dataset.move);im.alt=mov.parentElement.querySelector('figcaption').textContent;b.appendChild(im);div.appendChild(b);mov.textContent='■　閉じる';
  }
 });
-window.addEventListener('hashchange',show);
+window.addEventListener('hashchange',()=>{
+ // The shared reader distinguishes a section jump from a history traversal.
+ if (offline || !document.getElementById('miya-reader')) show();
+});
 show();
