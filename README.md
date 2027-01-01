@@ -2,7 +2,7 @@
 
 第33稿　宮崎県知事選で四つのAIが勝者を当て、票差の予想平均は92,020票小さかった。どこでその差が生まれたかを、資料の読み方からたどります。予想が似る理由と、同じ方向に外れる理由を別々に調べます。人数だけでは埋まらない差があります。
 
-[総合案内](docs/index.html) ｜ [特別入門編](docs/entry.html) ｜ [研究](docs/research.html) ｜ [計算](docs/calc.html) ｜ [出典](docs/sources.html)
+[総合案内](https://mnproject2001-crypto.github.io/miyazaki-note-v32/index.html) ｜ [特別入門編](https://mnproject2001-crypto.github.io/miyazaki-note-v32/entry.html) ｜ [研究](https://mnproject2001-crypto.github.io/miyazaki-note-v32/research.html) ｜ [計算](https://mnproject2001-crypto.github.io/miyazaki-note-v32/calc.html) ｜ [出典](https://mnproject2001-crypto.github.io/miyazaki-note-v32/sources.html)
 
 ## 2027年1月1日の版
 
@@ -12,7 +12,7 @@
 
 ## Webで読む
 
-ブラウザーで docs/index.html を開いてください。GitHubのファイル一覧ではHTMLのソースが表示されます。GitHub Pages を利用する場合は公開元を /docs に指定します。JavaScriptで図や比較画面を操作できます。
+ブラウザーで [docs/index.html](https://mnproject2001-crypto.github.io/miyazaki-note-v32/index.html) を開いてください。GitHubのファイル一覧ではHTMLのソースが表示されます。GitHub Pages を利用する場合は公開元を /docs に指定します。JavaScriptで図や比較画面を操作できます。
 
 ## 手元で確かめる
 
