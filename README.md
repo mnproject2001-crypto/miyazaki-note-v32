@@ -4,6 +4,13 @@
 
 [総合案内](https://mnproject2001-crypto.github.io/miyazaki-note-v32/index.html) ｜ [特別入門編](https://mnproject2001-crypto.github.io/miyazaki-note-v32/entry.html) ｜ [研究](https://mnproject2001-crypto.github.io/miyazaki-note-v32/research.html) ｜ [計算](https://mnproject2001-crypto.github.io/miyazaki-note-v32/calc.html) ｜ [出典](https://mnproject2001-crypto.github.io/miyazaki-note-v32/sources.html)
 
+## 2027年1月2日　4ページの説明と、検算から戻るリンクを更新
+
+[読者用の更新履歴](https://mnproject2001-crypto.github.io/miyazaki-note-v32/updates.html#four-pages) ｜ [更新直前の内容](https://github.com/mnproject2001-crypto/miyazaki-note-v32/tree/b692f8198f57217ed0990e5059aa9bc62dc00ccb)
+
+- [総合案内](https://mnproject2001-crypto.github.io/miyazaki-note-v32/index.html#start)から入門・本編17本、計算・補足14本、研究・検証・補遺29本、福岡・出典2本へ。案内自身を含めると全63本です。
+- [第10回](https://mnproject2001-crypto.github.io/miyazaki-note-v32/p10.html#shuffle)と[専門の方へ](https://mnproject2001-crypto.github.io/miyazaki-note-v32/research.html#s7)の間、[式8](https://mnproject2001-crypto.github.io/miyazaki-note-v32/calc.html#eq8)と[空間的な相関](https://mnproject2001-crypto.github.io/miyazaki-note-v32/research.html#s8)の間を、検算したあと元の続きへ戻れるようにつなぎました。
+
 ## 2027年1月2日　note全63本の公開と追加検算
 
 [更新履歴](https://mnproject2001-crypto.github.io/miyazaki-note-v32/updates.html) ｜ [noteとGitHubの対照目次](https://mnproject2001-crypto.github.io/miyazaki-note-v32/updates.html#articles) ｜ [noteの総合案内](https://note.com/momoirohiyoko10/n/nac69cd7d230a) ｜ [元日の固定版](https://github.com/mnproject2001-crypto/miyazaki-note-v32/tree/ad1e0df5f7bd763a6e0ef4fa23358f1e9aa5c34a)
