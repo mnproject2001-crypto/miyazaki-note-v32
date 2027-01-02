@@ -4,6 +4,13 @@
 
 [総合案内](https://mnproject2001-crypto.github.io/miyazaki-note-v32/index.html) ｜ [特別入門編](https://mnproject2001-crypto.github.io/miyazaki-note-v32/entry.html) ｜ [研究](https://mnproject2001-crypto.github.io/miyazaki-note-v32/research.html) ｜ [計算](https://mnproject2001-crypto.github.io/miyazaki-note-v32/calc.html) ｜ [出典](https://mnproject2001-crypto.github.io/miyazaki-note-v32/sources.html)
 
+## 2027年1月2日　パン屋さんの金づちと、名刺の余白
+
+[読者用の更新履歴](https://mnproject2001-crypto.github.io/miyazaki-note-v32/updates.html#two-scenes) ｜ [更新直前の内容](https://github.com/mnproject2001-crypto/miyazaki-note-v32/tree/cd0174baa57a7925d08d2fcc86fbbfdd3a2c731f)
+
+- [総合案内](https://mnproject2001-crypto.github.io/miyazaki-note-v32/index.html#bakery)と[第10回](https://mnproject2001-crypto.github.io/miyazaki-note-v32/p10.html#business-card)に短い会話を加えました。パン屋さんと印刷屋さんは、いずれもたとえ話に登場します。
+- [式8](https://mnproject2001-crypto.github.io/miyazaki-note-v32/calc.html#resume8)の結びに罫線を入れ、元の三文を一段落ずつに分けました。研究ノートからの戻り先は同じです。
+
 ## 2027年1月2日　4ページの説明と、検算から戻るリンクを更新
 
 [読者用の更新履歴](https://mnproject2001-crypto.github.io/miyazaki-note-v32/updates.html#four-pages) ｜ [更新直前の内容](https://github.com/mnproject2001-crypto/miyazaki-note-v32/tree/b692f8198f57217ed0990e5059aa9bc62dc00ccb)
