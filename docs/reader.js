@@ -268,7 +268,7 @@
     ['correct27.html', '補正の仮定を動かす', 'p16.html#study29'],
     ['見出し画像一覧.html', '全17本の見出し画像・図解', 'entry.html']
   ];
-  const other = [['register.html','福岡市長再選挙の事前登録案'],['sources.html','共通出典・照合記録']];
+  const other = [['register.html','福岡市長再選挙の事前登録案'],['sources.html','共通出典・照合記録'],['updates.html','更新履歴・note全63本']];
   const aid = [
     ['research.html#v32-R01','検証編①〜㉛の式を探す'],
     ['research.html#crosswalk','検証編と式の対応表'],
@@ -443,7 +443,7 @@
   const more=element('div','mr-more');
   for(const [path,text] of [['entry.html','入門編'],['research.html','研究ノート'],['calc.html','計算ノート'],['sources.html','共通出典'],['register.html','福岡の追試']])
     more.append(link(path,text,'mr-sublink'));
-  more.append(button('実験室','mr-sublink',()=>openMenu('実験')));
+  more.append(button('実験室','mr-sublink',()=>openMenu('実験')), link('updates.html','更新履歴','mr-sublink'));
   layout.append(more);
   rail.append(railHead,layout);
   const flow = volume || (exp ? experiments : serial.concat([other[0]]));
@@ -494,6 +494,14 @@
     }
   }
 
+  if (page === 'updates.html') {
+    for (const [el, path, text] of [[previous,'index.html','‹ 総合案内'], [next,'entry.html','入門編 ›']]) {
+      el.href = abs(path);
+      el.title = label(path);
+      el.textContent = text;
+      el.setAttribute('aria-label', el.title);
+    }
+  }
   // The same catalogue is searchable on mobile and desktop.
   const sheetHead=element('div','mr-sheet-head');
   const sheetTitle=element('div','mr-sheet-title');
@@ -556,7 +564,7 @@
   backLabel();
   let activePath='',lastNode=null,pending=false;
   const initialStep=exp ? experiments.indexOf(exp) : page==='register.html' ? serial.length : at;
-  if(!volume)changeStep(initialStep);
+  if(!volume && page!=='updates.html')changeStep(initialStep);
   function progress(){
     pending=false;
     const height=document.documentElement.scrollHeight-innerHeight;

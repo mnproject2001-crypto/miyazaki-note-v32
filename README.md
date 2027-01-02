@@ -4,11 +4,19 @@
 
 [総合案内](https://mnproject2001-crypto.github.io/miyazaki-note-v32/index.html) ｜ [特別入門編](https://mnproject2001-crypto.github.io/miyazaki-note-v32/entry.html) ｜ [研究](https://mnproject2001-crypto.github.io/miyazaki-note-v32/research.html) ｜ [計算](https://mnproject2001-crypto.github.io/miyazaki-note-v32/calc.html) ｜ [出典](https://mnproject2001-crypto.github.io/miyazaki-note-v32/sources.html)
 
-## 2027年1月1日の版
+## 2027年1月2日　note全63本の公開と追加検算
 
-特別入門編にAIとの付き合い方を加え、元日からの公開に合わせて案内を整理しました。元日は福岡の別紙・共通出典・計算ノート14本を公開し、noteの投稿上限で当日の公開を止めました。宮崎は開票後の検証です。福岡の別紙は追試の設計案であり、確定した予測ではありません。第32稿の計算・資料はそのままです。
+[更新履歴](https://mnproject2001-crypto.github.io/miyazaki-note-v32/updates.html) ｜ [noteとGitHubの対照目次](https://mnproject2001-crypto.github.io/miyazaki-note-v32/updates.html#articles) ｜ [noteの総合案内](https://note.com/momoirohiyoko10/n/nac69cd7d230a) ｜ [元日の固定版](https://github.com/mnproject2001-crypto/miyazaki-note-v32/tree/ad1e0df5f7bd763a6e0ef4fa23358f1e9aa5c34a)
 
-[全63本の対応表](note/公開順とリンク.csv) ｜ [note掲載用原稿](note/text) ｜ [第33稿の変更記録](note/変更記録.md)
+総合案内の冒頭に、分かったことと残った二つの疑問をまとめました。1月1日に41本、2日に22本を公開。noteで加えた導入や結びは、対照目次から各掲載先へ進めます。GitHubの本編・別冊には元日の本文と動く図を残しています。
+
+[追加検算と使い方](research/check33/README.md) ｜ [再集計用Python](research/check33/check33.py) ｜ [全63本の公開日時](note/公開順とリンク.csv) ｜ [更新の詳細](note/変更記録.md)
+
+## 2027年1月1日　最初の点検時点
+
+特別入門編にAIとの付き合い方を加え、元日からの公開に合わせて案内を整理しました。最初の点検では、福岡の別紙・共通出典・計算ノート14本の計16本が公開済みでした。宮崎は開票後の検証です。福岡の別紙は追試の設計案であり、確定した予測ではありません。第32稿の計算・資料はそのままです。
+
+[元日の点検表](https://github.com/mnproject2001-crypto/miyazaki-note-v32/blob/ad1e0df5f7bd763a6e0ef4fa23358f1e9aa5c34a/note/公開順とリンク.csv) ｜ [元日のnote転記原稿](note/text)
 
 ## Webで読む
 
